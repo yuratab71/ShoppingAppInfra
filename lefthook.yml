@@ -1,0 +1,8 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: Terraform validate
+      run: terraform validate
+
+    - name: Terraform fmt
+      run: terraform fmt -check
