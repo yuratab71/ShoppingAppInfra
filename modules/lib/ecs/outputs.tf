@@ -10,6 +10,10 @@ output "executor_role_arn" {
   value = aws_iam_role.executor.arn
 }
 
+output "executor_role_id" {
+  value = aws_iam_role.executor.id
+}
+
 output "task_role_arn" {
   value = aws_iam_role.task.arn
 }

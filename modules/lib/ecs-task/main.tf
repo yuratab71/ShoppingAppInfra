@@ -14,15 +14,18 @@ resource "aws_ecs_task_definition" "this" {
   execution_role_arn = var.executor_role_arn
   task_role_arn      = var.task_role_arn
 
+
   container_definitions = jsonencode([
     {
       name      = var.name
       image     = var.image
       essential = true
 
+      secrets = var.secrets
+
       portMappings = [
         {
-          name          = "http"
+          name          = var.port_mapping_name
           containerPort = var.port
           hostPort      = var.port
           protocol      = "tcp"

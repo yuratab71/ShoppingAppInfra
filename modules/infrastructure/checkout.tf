@@ -23,7 +23,7 @@ module "checkout_task" {
   env = [
     {
       name  = "REDIS_URL",
-      value = "rediss://${var.redis_password}@${module.redis.address}:6379"
+      value = "rediss://:${var.redis_password}@${module.redis.address}:6379"
     },
     {
       name  = "ENDPOINT_ORDERS"

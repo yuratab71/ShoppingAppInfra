@@ -56,6 +56,16 @@ module "utils-ecr" {
   name   = "utils"
 }
 
+module "prometheus-ecr" {
+  source = "./modules/lib/ecr"
+  name   = "prometheus"
+}
+
+module "alertmanager-ecr" {
+  source = "./modules/lib/ecr"
+  name   = "alertmanager"
+}
+
 module "service" {
   source = "./modules/infrastructure"
 
@@ -63,15 +73,15 @@ module "service" {
   env_name = local.env.name
   region   = local.env.region
 
-  mariadb_username = "mariabd_admin"
-  mariadb_password = "mariadb_admin"
+  mariadb_username = var.mariadb_username
+  mariadb_password = var.mariadb_password
 
-  ordersdb_username = "postgres_admin"
-  ordersdb_password = "postgres_admin"
+  ordersdb_username = var.ordersdb_username
+  ordersdb_password = var.ordersdb_password
 
-  rabbitmq_password = "rabbitmq_admin"
+  rabbitmq_password = var.rabbitmq_password
 
-  redis_password = "redis_admin_must_have_a_lot_of_characters"
+  redis_password = var.redis_password
 
   ui-ecr = {
     url = module.ui-ecr.url
@@ -109,6 +119,26 @@ module "service" {
   }
 }
 
+module "alerts" {
+  source = "./modules/alerts"
+
+  region                    = local.env.region
+  env_name                  = local.env.name
+  ecs_cluster_id            = module.service.ecs_cluster_id
+  ecs_connect_namespace_arn = module.service.ecs_connect_namespace_arn
+  executor_role_arn         = module.service.executor_role_arn
+  task_role_arn             = module.service.task_role_arn
+  private_subnet_ids        = module.service.private_subnet_ids
+  ecs_task_sg_id            = module.service.ecs_task_security_group_id
+
+  alertmanager_image_url = module.alertmanager-ecr.url
+
+  prometheus_image_url = module.prometheus-ecr.url
+  executor_role_id     = module.service.executor_role_id
+
+  ssm_parameter = "/devshopping/alertmanager/discord-webhook-url"
+}
+
 output "alb_dns_name" {
   value = module.service.alb_dns_name
 }
@@ -130,7 +160,9 @@ output "ecr-urls" {
     module.cart-ecr.url,
     module.checkout-ecr.url,
     module.orders-ecr.url,
-    module.catalog-ecr.url
+    module.catalog-ecr.url,
+    module.prometheus-ecr.url,
+    module.alertmanager-ecr.url
   ]
 }
 

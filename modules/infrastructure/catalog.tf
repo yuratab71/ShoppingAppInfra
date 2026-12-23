@@ -4,7 +4,7 @@ resource "aws_db_parameter_group" "this" {
 
   parameter {
     name  = "require_secure_transport"
-    value = "OFF"
+    value = "0" // OFF
   }
 }
 

@@ -3,7 +3,7 @@ terraform {
 }
 
 resource "aws_ecr_repository" "this" {
-  name = "retail-store-sample-${var.name}"
+  name                 = "retail-store-sample-${var.name}"
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {

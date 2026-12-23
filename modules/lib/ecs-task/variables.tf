@@ -41,3 +41,17 @@ variable "env" {
 
   default = []
 }
+
+variable "port_mapping_name" {
+  type    = string
+  default = "http"
+}
+
+variable "secrets" {
+  type = list(object({
+    name      = string
+    valueFrom = string
+  }))
+
+  default = []
+}

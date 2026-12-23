@@ -1,0 +1,12 @@
+groups:
+  - name: application-availability
+    rules:
+      - alert: ApplicationDown
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application is unavailable - {{ $labels.instance }}"
+          description: "Blackbox Exporter cannot communicate with {{ $labels.instance }} for more than 1 minute."
+

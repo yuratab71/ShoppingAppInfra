@@ -61,9 +61,30 @@ resource "aws_security_group" "ecs_task" {
     security_groups = [module.alb.alb_security_group_id]
   }
 
-  ingress {
+  ingress { // for services
     from_port = 8080
     to_port   = 8080
+    protocol  = "tcp"
+    self      = true
+  }
+
+  ingress { // For blackbox
+    from_port = 9115
+    to_port   = 9115
+    protocol  = "tcp"
+    self      = true
+  }
+
+  ingress { // For prometheus
+    from_port = 9090
+    to_port   = 9090
+    protocol  = "tcp"
+    self      = true
+  }
+
+  ingress { // For prometheus
+    from_port = 9093
+    to_port   = 9093
     protocol  = "tcp"
     self      = true
   }

@@ -54,6 +54,10 @@ module "orders_task" {
       value = split(":", trimprefix(module.rabbitmq.address, "amqps://"))[0]
     },
     {
+      name  = "SPRING_RABBITMQ_SSL_ENABLED"
+      value = "true"
+    },
+    {
       name  = "SPRING_RABBITMQ_PORT"
       value = "5671"
     },
