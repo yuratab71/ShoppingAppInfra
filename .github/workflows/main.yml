@@ -1,0 +1,28 @@
+name: Terraform Validate
+on: 
+  push:
+    paths-ignore:
+      - "**/*.md"
+  pull_request:
+    paths-ignore:
+      - "**/*.md"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.15.0"
+
+      - name: Format
+        run: |
+          terraform fmt --recursive --check
+
+      - name: Validate
+        run: |
+          terraform validate
