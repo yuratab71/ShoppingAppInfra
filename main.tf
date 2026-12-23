@@ -129,6 +129,11 @@ output "ecr-urls" {
     module.assets-ecr.url,
     module.cart-ecr.url,
     module.checkout-ecr.url,
-    module.orders-ecr.url
+    module.orders-ecr.url,
+    module.catalog-ecr.url
   ]
+}
+
+output "nameservers" {
+  value = module.service.nameservers
 }

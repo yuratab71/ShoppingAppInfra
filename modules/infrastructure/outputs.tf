@@ -10,3 +10,7 @@ output "key_secret" {
 output "alb_dns_name" {
   value = module.alb.alb_dns_name
 }
+
+output "nameservers" {
+  value = aws_route53_zone.this.name_servers
+}
