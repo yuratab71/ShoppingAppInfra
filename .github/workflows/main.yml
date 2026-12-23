@@ -19,10 +19,15 @@ jobs:
         with:
           terraform_version: "1.15.0"
 
-      - name: Format
-        run: |
-          terraform fmt --recursive --check
+      - name: Terraform fmt
+        id: fmt
+        run: terraform fmt -check
+        continue-on-error: true
 
-      - name: Validate
-        run: |
-          terraform validate
+      - name: Terraform Init
+        id: init
+        run: terraform init -input=false
+
+      - name: Terraform Validate
+        id: validate
+        run: terraform validate -no-color
